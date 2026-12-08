@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5E0F1A">
+<title>Minha Bibliotheca ♡</title>
+
+<style>
+:root {
+  --red:#9B1D30;
+  --dark:#5E0F1A;
+  --bright:#AC080E;
+  --deep:#870009;
+  --sage:#658354;
+  --green:#95BB69;
+  --olive:#4B6043;
+  --cream:#F5EEE7;
+  --paper:#FFFCF8;
+  --ink:#43232A;
+  --gold:#B89561;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Georgia,serif;
+}
+
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+
+header {
+  background:var(--dark);
+  color:white;
+  padding:30px 20px 27px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+header:before {
+  content:"✳";
+  position:absolute;
+  left:8px;
+  top:5px;
+  color:#DCA7A8;
+  font-size:48px;
+  opacity:.55;
+}
+
+header:after {
+  content:"✧";
+  position:absolute;
+  right:13px;
+  bottom:0;
+  color:#DCA7A8;
+  font-size:65px;
+  opacity:.55;
+}
+
+.eyebrow {
+  font:10px Arial,sans-serif;
+  letter-spacing:4px;
+  color:#E8BBC1;
+}
+
+header h1 {
+  font-size:clamp(32px,8vw,48px);
+  margin:13px 0 5px;
+  font-weight:normal;
+  letter-spacing:1px;
+}
+
+header p {
+  color:#E9D2D0;
+  font-style:italic;
+  font-size:14px;
+  margin:8px 0;
+}
+
+.header-note {
+  font:10px Arial,sans-serif;
+  letter-spacing:2px;
+  margin-top:18px;
+  color:#E8BBC1;
+}
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:20px;
+}
+
+.welcome {
+  background:var(--paper);
+  border:1px solid #E4D3C7;
+  padding:17px;
+  border-radius:15px;
+  margin-bottom:20px;
+  position:relative;
+}
+
+.welcome strong {
+  color:var(--red);
+  font-size:16px;
+}
+
+.welcome p {
+  font-size:13px;
+  line-height:1.7;
+  margin:8px 0 0;
+  color:#76565B;
+}
+
+.sparkle {
+  color:var(--gold);
+  font-size:22px;
+  float:right;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+.stat {
+  background:var(--paper);
+  border:1px solid #E8D9CF;
+  border-radius:12px;
+  padding:14px 5px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  color:var(--red);
+  font-size:24px;
+}
+
+.stat span {
+  display:block;
+  font:10px Arial,sans-serif;
+  color:#80666A;
+  margin-top:5px;
+}
+
+.section-title {
+  color:var(--dark);
+  font-size:23px;
+  font-weight:normal;
+  margin:26px 0 13px;
+}
+
+.section-subtitle {
+  font:11px Arial,sans-serif;
+  color:#80666A;
+  margin-top:-7px;
+  margin-bottom:15px;
+}
+
+.navigation {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin:22px 0;
+}
+
+.nav-button {
+  background:#E8DAD4;
+  color:var(--dark);
+  padding:12px 4px;
+  border-radius:10px;
+  font:11px Arial,sans-serif;
+  border:1px solid transparent;
+}
+
+.nav-button.active {
+  background:var(--red);
+  color:white;
+  border-color:var(--dark);
+}
+
+.nav-button span {
+  display:block;
+  font-size:17px;
+  margin-bottom:5px;
+}
+
+.primary {
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:13px 16px;
+}
+
+.secondary {
+  background:#E8DAD4;
+  color:var(--dark);
+  border:0;
+  border-radius:9px;
+  padding:11px 13px;
+}
+
+.danger {
+  background:#F1DDDA;
+  color:#870009;
+  border:0;
+  border-radius:8px;
+  padding:9px;
+}
+
+.controls {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin:14px 0;
+}
+
+.controls input {
+  grid-column:1/-1;
+}
+
+input,select,textarea {
+  width:100%;
+  background:white;
+  color:var(--ink);
+  border:1px solid #DDC9C2;
+  border-radius:9px;
+  padding:12px;
+  font:13px Arial,sans-serif;
+  min-width:0;
+}
+
+.book-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.book {
+  background:var(--paper);
+  border:1px solid #E9DBD1;
+  border-radius:13px;
+  padding:11px;
+  min-width:0;
+  box-shadow:0 3px 10px #5E0F1A0D;
+}
+
+.cover {
+  width:100%;
+  height:175px;
+  object-fit:contain;
+  background:#EDE2DB;
+  border-radius:7px;
+  display:block;
+  margin-bottom:10px;
+}
+
+.placeholder {
+  width:100%;
+  height:175px;
+  border-radius:7px;
+  background:linear-gradient(145deg,#9B1D30,#5E0F1A);
+  color:#F5D9D8;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  gap:7px;
+  margin-bottom:10px;
+  font-size:34px;
+}
+
+.placeholder small {
+  font:9px Arial,sans-serif;
+  letter-spacing:2px;
+}
+
+.book h3 {
+  font-size:15px;
+  line-height:1.4;
+  margin:5px 0;
+  overflow-wrap:anywhere;
+  color:var(--dark);
+}
+
+.author {
+  color:#80666A;
+  font:11px Arial,sans-serif;
+  line-height:1.5;
+  margin:5px 0;
+}
+
+.tag {
+  display:inline-block;
+  background:#E8DAD4;
+  color:#67353E;
+  border-radius:20px;
+  padding:5px 8px;
+  font:10px Arial,sans-serif;
+  margin:3px 2px 3px 0;
+}
+
+.tag.green {
+  background:#E1E9D8;
+  color:var(--olive);
+}
+
+.rating {
+  color:#A17C3E;
+  margin:8px 0;
+  font-size:14px;
+}
+
+.notes {
+  color:#80666A;
+  font-size:11px;
+  line-height:1.5;
+  margin:7px 0;
+}
+
+.card-status {
+  font:11px Arial,sans-serif;
+  margin-top:9px;
+}
+
+.card-status select {
+  padding:8px;
+  margin-top:5px;
+  font-size:11px;
+}
+
+.book-actions {
+  display:flex;
+  gap:6px;
+  margin-top:10px;
+}
+
+.book-actions button {
+  flex:1;
+  font:11px Arial,sans-serif;
+  padding:9px 3px;
+}
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px 15px;
+  background:var(--paper);
+  border-radius:13px;
+  color:#80666A;
+  line-height:1.8;
+}
+
+.empty b {
+  display:block;
+  color:var(--red);
+  font-size:17px;
+}
+
+.tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0;
+}
+
+.tools button { flex:1; }
+
+footer {
+  margin-top:40px;
+  background:var(--dark);
+  color:#E8D2D0;
+  text-align:center;
+  padding:28px 15px;
+  font:11px Arial,sans-serif;
+  letter-spacing:1px;
+  line-height:2;
+}
+
+dialog {
+  border:1px solid #D8B9B0;
+  border-radius:17px;
+  width:min(94%,500px);
+  max-height:90vh;
+  overflow-y:auto;
+  background:var(--cream);
+  color:var(--ink);
+  padding:21px;
+}
+
+dialog::backdrop { background:#241017BB; }
+
+dialog h2 {
+  color:var(--dark);
+  font-weight:normal;
+  margin-top:0;
+}
+
+.form-group { margin-bottom:12px; }
+
+.form-group label {
+  display:block;
+  font:12px Arial,sans-serif;
+  margin-bottom:5px;
+}
+
+.form-actions {
+  display:flex;
+  gap:8px;
+  margin-top:18px;
+}
+
+.form-actions button { flex:1; }
+
+@media(min-width:650px) {
+  .book-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .controls { grid-template-columns:2fr 1fr 1fr; }
+  .controls input { grid-column:auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">MY PRIVATE BOOK CLUB</div>
+  <h1>Minha Bibliotheca ♡</h1>
+  <p>Um pequeno universo que pertence a mim.</p>
+  <div class="header-note">✧ READ · DREAM · REMEMBER ✧</div>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <span class="sparkle">✳ ✧</span>
+    <strong>Bem-vinda de volta, eu.</strong>
+    <p>
+      Este é meu cantinho particular, onde guardo
+      minhas histórias favoritas, meus descobrimentos
+      e todos os mundos que escolhi conhecer.
+      Que eu nunca perca a vontade de ler.
+    </p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <strong id="total">0</strong>
+      <span>MINHA COLEÇÃO</span>
+    </div>
+    <div class="stat">
+      <strong id="reading">0</strong>
+      <span>EM LEITURA</span>
+    </div>
+    <div class="stat">
+      <strong id="finished">0</strong>
+      <span>JÁ CONCLUÍ</span>
+    </div>
+  </section>
+
+  <nav class="navigation">
+    <button class="nav-button active" data-tab="all">
+      <span>♧</span>Estante
+    </button>
+    <button class="nav-button" data-tab="finished">
+      <span>✧</span>Concluídos
+    </button>
+    <button class="nav-button" data-tab="reading">
+      <span>♡</span>Lendo
+    </button>
+    <button class="nav-button" data-tab="want">
+      <span>☆</span>Desejados
+    </button>
+  </nav>
+
+  <section>
+    <h2 class="section-title" id="sectionTitle">Minha estante</h2>
+    <p class="section-subtitle" id="sectionSubtitle">
+      Todos os livros que fazem parte da minha coleção.
+    </p>
+
+    <button class="primary" style="width:100%"
+      onclick="openForm()">
+      ＋ Adicionar um novo livro
+    </button>
+
+    <div class="controls">
+      <input id="search" type="search"
+        placeholder="⌕ Procurar um livro ou autor..."
+        oninput="render()">
+
+      <select id="genreFilter" onchange="render()">
+        <option value="">Todos os gêneros</option>
+      </select>
+
+      <select id="sort" onchange="render()">
+        <option value="az">A–Z</option>
+        <option value="za">Z–A</option>
+        <option value="new">Mais recentes</option>
+      </select>
+    </div>
+
+    <div id="books" class="book-grid"></div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Meu espaço particular ✧</h2>
+    <p class="section-subtitle">
+      Uma cópia de segurança para minhas histórias.
+    </p>
+    <div class="tools">
+      <button class="secondary" onclick="exportData()">
+        ↓ Salvar backup
+      </button>
+      <button class="secondary"
+        onclick="document.getElementById('importFile').click()">
+        ↑ Importar backup
+      </button>
+      <input id="importFile" type="file"
+        accept=".json,application/json" hidden
+        onchange="importData(event)">
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ♡ MY BOOK CLUB ♡<br>
+  FEITO POR MIM, PARA MIM.<br>
+  <span style="color:#CDA9A0">✧ Minha coleção, minhas histórias, meu universo. ✧</span>
+</footer>
+
+<dialog id="bookDialog">
+  <h2 id="formTitle">Adicionar à minha coleção ♡</h2>
+
+  <form id="bookForm">
+    <input type="hidden" id="bookId">
+
+    <div class="form-group">
+      <label>Título do livro *</label>
+      <input id="title" required placeholder="Nome do livro">
+    </div>
+
+    <div class="form-group">
+      <label>Autor</label>
+      <input id="author" placeholder="Nome do autor">
+    </div>
+
+    <div class="form-group">
+      <label>Gênero ou categoria</label>
+      <input id="genre" list="genres"
+        placeholder="Ex.: Fantasia, romance...">
+      <datalist id="genres">
+        <option>Fantasia</option>
+        <option>Romance</option>
+        <option>Terror</option>
+        <option>Suspense</option>
+        <option>Ficção</option>
+        <option>Literatura brasileira</option>
+        <option>Literatura estrangeira</option>
+        <option>Literatura infantojuvenil</option>
+        <option>História</option>
+        <option>Filosofia</option>
+        <option>Religião</option>
+        <option>Poesia</option>
+        <option>Educação</option>
+        <option>Biografia</option>
+        <option>Clássico</option>
+      </datalist>
+    </div>
+
+    <div class="form-group">
+      <label>Editora</label>
+      <input id="publisher" placeholder="Editora">
+    </div>
+
+    <div class="form-group">
+      <label>Ano de publicação</label>
+      <input id="year" type="number" placeholder="Ano">
+    </div>
+
+    <div class="form-group">
+      <label>Link da capa do livro</label>
+      <input id="cover" type="url"
+        placeholder="https://...">
+    </div>
+
+    <div class="form-group">
+      <label>Minha situação de leitura</label>
+      <select id="status">
+        <option>Não iniciado</option>
+        <option>Lendo</option>
+        <option>Concluído</option>
+        <option>Quero ler</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Minha avaliação</label>
+      <select id="rating">
+        <option value="">Ainda não avaliei</option>
+        <option value="1">★☆☆☆☆</option>
+        <option value="2">★★☆☆☆</option>
+        <option value="3">★★★☆☆</option>
+        <option value="4">★★★★☆</option>
+        <option value="5">★★★★★</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Minhas anotações</label>
+      <textarea id="notes" rows="3"
+        placeholder="O que quero guardar sobre esta leitura..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="secondary"
+        onclick="closeForm()">Voltar</button>
+      <button type="submit" class="primary">Salvar ♡</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const KEY = "bibliotheca_livros_v1";
+
+const initialBooks = [
+  {
+    id:"initial-1",
+    title:"Getúlio Vargas na Literatura de Cordel",
+    author:"",
+    genre:"Literatura brasileira",
+    publisher:"",
+    year:"",
+    cover:"",
+    status:"Não iniciado",
+    rating:"",
+    notes:"",
+    created:1
+  },
+  {
+    id:"initial-2",
+    title:"O Menino do Dedo Verde",
+    author:"",
+    genre:"Literatura infantojuvenil",
+    publisher:"",
+    year:"",
+    cover:"",
+    status:"Não iniciado",
+    rating:"",
+    notes:"",
+    created:2
+  }
+];
+
+let books = loadBooks();
+let currentTab = "all";
+
+const tabInfo = {
+  all:{
+    title:"Minha estante",
+    subtitle:"Todos os livros que fazem parte da minha coleção."
+  },
+  finished:{
+    title:"Meus livros concluídos ✧",
+    subtitle:"Todas as histórias que já tive o prazer de terminar."
+  },
+  reading:{
+    title:"Minhas leituras atuais ♡",
+    subtitle:"Os livros que estão comigo neste momento."
+  },
+  want:{
+    title:"Minha lista de desejos ☆",
+    subtitle:"Histórias que ainda quero conhecer."
+  }
+};
+
+function loadBooks() {
+  try {
+    const saved = localStorage.getItem(KEY);
+    return saved === null ? initialBooks : JSON.parse(saved);
+  } catch {
+    return initialBooks;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function saveBooks() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(books));
+    render();
+  } catch {
+    alert("Não consegui salvar os dados. Exporte um backup e verifique o armazenamento do navegador.");
+  }
+}
+
+document.querySelectorAll(".nav-button").forEach(button => {
+  button.addEventListener("click", () => {
+    currentTab = button.dataset.tab;
+
+    document.querySelectorAll(".nav-button")
+      .forEach(b => b.classList.toggle("active", b === button));
+
+    document.getElementById("sectionTitle").textContent =
+      tabInfo[currentTab].title;
+
+    document.getElementById("sectionSubtitle").textContent =
+      tabInfo[currentTab].subtitle;
+
+    document.getElementById("search").value = "";
+    document.getElementById("genreFilter").value = "";
+
+    render();
+  });
+});
+
+function render() {
+  document.getElementById("total").textContent = books.length;
+
+  document.getElementById("reading").textContent =
+    books.filter(b => b.status === "Lendo").length;
+
+  document.getElementById("finished").textContent =
+    books.filter(b => b.status === "Concluído").length;
+
+  const genreSelect = document.getElementById("genreFilter");
+  const previousGenre = genreSelect.value;
+
+  const genres = [...new Set(
+    books.map(b => b.genre).filter(Boolean)
+  )].sort((a,b) => a.localeCompare(b,"pt-BR"));
+
+  genreSelect.innerHTML =
+    '<option value="">Todos os gêneros</option>';
+
+  genres.forEach(g => {
+    const option = document.createElement("option");
+    option.value = g;
+    option.textContent = g;
+    genreSelect.appendChild(option);
+  });
+
+  if (genres.includes(previousGenre)) {
+    genreSelect.value = previousGenre;
+  }
+
+  const search = document.getElementById("search")
+    .value.toLocaleLowerCase("pt-BR");
+
+  const genre = genreSelect.value;
+  const sort = document.getElementById("sort").value;
+
+  let filtered = books.filter(b => {
+    const text = (b.title + " " + b.author)
+      .toLocaleLowerCase("pt-BR");
+
+    const matchesSearch = text.includes(search);
+    const matchesGenre = !genre || b.genre === genre;
+
+    let matchesTab = true;
+
+    if (currentTab === "finished")
+      matchesTab = b.status === "Concluído";
+
+    if (currentTab === "reading")
+      matchesTab = b.status === "Lendo";
+
+    if (currentTab === "want")
+      matchesTab = b.status === "Quero ler";
+
+    return matchesSearch && matchesGenre && matchesTab;
+  });
+
+  if (sort === "az")
+    filtered.sort((a,b) => a.title.localeCompare(b.title,"pt-BR"));
+
+  if (sort === "za")
+    filtered.sort((a,b) => b.title.localeCompare(a.title,"pt-BR"));
+
+  if (sort === "new")
+    filtered.sort((a,b) => b.created-a.created);
+
+  const container = document.getElementById("books");
+
+  if (!filtered.length) {
+    const message = {
+      all:"Sua estante ainda está esperando novas histórias.",
+      finished:"Ainda não coloquei nenhum livro nesta seção.",
+      reading:"Não estou lendo nenhum livro no momento.",
+      want:"Minha lista de desejos está esperando novos títulos."
+    };
+
+    container.innerHTML = `
+      <div class="empty">
+        <b>✧ Meu cantinho de leitura ✧</b>
+        ${message[currentTab]}
+        <br>♡
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(book => {
+    const cover = book.cover
+      ? `<img class="cover"
+          src="${escapeHTML(book.cover)}"
+          alt="Capa de ${escapeHTML(book.title)}"
+          onerror="this.outerHTML='<div class=placeholder>✧<small>MY BOOK</small></div>'">`
+      : `<div class="placeholder">✧<small>MY BOOK</small></div>`;
+
+    const rating = book.rating
+      ? `<div class="rating">${"★".repeat(Number(book.rating))}${"☆".repeat(5-Number(book.rating))}</div>`
+      : "";
+
+    const options = ["Não iniciado","Lendo","Concluído","Quero ler"];
+
+    return `
+      <article class="book">
+        ${cover}
+        <h3>${escapeHTML(book.title)}</h3>
+        <p class="author">${escapeHTML(book.author || "Autor não informado")}</p>
+
+        <span class="tag">${escapeHTML(book.genre || "Sem categoria")}</span>
+        <span class="tag green">${escapeHTML(book.status)}</span>
+
+        ${rating}
+
+        ${book.year
+          ? `<p class="author">Ano: ${escapeHTML(book.year)}</p>`
+          : ""}
+
+        ${book.publisher
+          ? `<p class="author">${escapeHTML(book.publisher)}</p>`
+          : ""}
+
+        ${book.notes
+          ? `<p class="notes">${escapeHTML(book.notes)}</p>`
+          : ""}
+
+        <div class="card-status">
+          Minha situação:
+          <select onchange="changeStatus('${book.id}',this.value)">
+            ${options.map(s =>
+              `<option ${book.status===s?"selected":""}>${s}</option>`
+            ).join("")}
+          </select>
+        </div>
+
+        <div class="book-actions">
+          <button class="secondary"
+            onclick="editBook('${book.id}')">Editar</button>
+          <button class="danger"
+            onclick="deleteBook('${book.id}')">Excluir</button>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function changeStatus(id,status) {
+  const book = books.find(b => b.id === id);
+  if (!book) return;
+  book.status = status;
+  saveBooks();
+}
+
+function openForm() {
+  document.getElementById("bookForm").reset();
+  document.getElementById("bookId").value = "";
+  document.getElementById("formTitle").textContent =
+    "Adicionar à minha coleção ♡";
+  document.getElementById("bookDialog").showModal();
+}
+
+function closeForm() {
+  document.getElementById("bookDialog").close();
+}
+
+document.getElementById("bookForm")
+  .addEventListener("submit",event => {
+    event.preventDefault();
+
+    const id = document.getElementById("bookId").value;
+
+    const book = {
+      id:id || String(Date.now()),
+      title:document.getElementById("title").value.trim(),
+      author:document.getElementById("author").value.trim(),
+      genre:document.getElementById("genre").value.trim(),
+      publisher:document.getElementById("publisher").value.trim(),
+      year:document.getElementById("year").value,
+      cover:document.getElementById("cover").value.trim(),
+      status:document.getElementById("status").value,
+      rating:document.getElementById("rating").value,
+      notes:document.getElementById("notes").value.trim(),
+      created:id
+        ? (books.find(b=>b.id===id)?.created || Date.now())
+        : Date.now()
+    };
+
+    if (id) {
+      books = books.map(b => b.id === id ? book : b);
+    } else {
+      books.push(book);
+    }
+
+    saveBooks();
+    closeForm();
+  });
+
+
+function editBook(id) {
+  const b = books.find(book => book.id === id);
+  if (!b) return;
+
+  const fields = {
+    bookId: b.id,
+    title: b.title,
+    author: b.author,
+    genre: b.genre,
+    publisher: b.publisher,
+    year: b.year,
+    cover: b.cover,
+    status: b.status,
+    rating: b.rating,
+    notes: b.notes
+  };
+
+  Object.entries(fields).forEach(([field, value]) => {
+    document.getElementById(field).value = value ?? "";
+  });
+
+  document.getElementById("formTitle").textContent =
+    "Editar meu livro ♡";
+
+  document.getElementById("bookDialog").showModal();
+}
+
+function deleteBook(id) {
+  const book = books.find(b => b.id === id);
+  if (!book) return;
+
+  if (!confirm(`Deseja realmente excluir "${book.title}"?`)) {
+    return;
+  }
+
+  books = books.filter(b => b.id !== id);
+  saveBooks();
+}
+
+function exportData() {
+  const data = JSON.stringify(books, null, 2);
+
+  const blob = new Blob([data], {
+    type: "application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "minha-bibliotheca-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+
+      if (!Array.isArray(imported) ||
+          !imported.every(b =>
+            b && typeof b.title === "string" &&
+            typeof b.id === "string"
+          )) {
+        throw new Error("Arquivo inválido");
+      }
+
+      if (!confirm(
+        "Importar este backup substituirá sua coleção atual. Deseja continuar?"
+      )) return;
+
+      books = imported;
+      saveBooks();
+
+      alert("Sua biblioteca foi restaurada com sucesso! ♡");
+
+    } catch {
+      alert("Não foi possível importar esse arquivo.");
+    }
+
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
+
+render();
+</script>
+</body>
+</html>
